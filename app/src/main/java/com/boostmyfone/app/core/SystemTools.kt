@@ -57,28 +57,57 @@ object MemoryTool {
     }
 
     /**
-     * Ask the system to stop cached/background processes of every non-persistent app.
-     * Foreground apps and services the user is actively using are not affected.
+     * Without Shizuku: ask the system to stop cached background processes (mild effect).
+     * With Shizuku: kill all background processes and force-stop every user app that is
+     * not the launcher, the keyboard or on the keep-running list (strong effect).
      */
     suspend fun boost(ctx: Context): BoostResult = withContext(Dispatchers.Default) {
         val before = ram(ctx).avail
         val am = ctx.getSystemService(ActivityManager::class.java)
+        val pm = ctx.packageManager
         @Suppress("DEPRECATION")
-        val apps = ctx.packageManager.getInstalledApplications(0)
-            .filter { it.packageName != ctx.packageName }
+        val apps = pm.getInstalledApplications(0)
+            .filter { it.packageName != ctx.packageName && it.packageName != Shell.SHIZUKU_PKG }
             .filter { (it.flags and ApplicationInfo.FLAG_PERSISTENT) == 0 }
         var stopped = 0
-        for (app in apps) {
-            try {
-                am.killBackgroundProcesses(app.packageName)
-                stopped++
-            } catch (_: Exception) {
+        if (Shell.ready()) {
+            val protect = protectedPackages(ctx) + KeepList.get(ctx)
+            Shell.killAll()
+            val targets = apps.filter {
+                (it.flags and ApplicationInfo.FLAG_SYSTEM) == 0 && it.packageName !in protect
+            }
+            // One shell call for all packages keeps this fast
+            targets.chunked(40).forEach { chunk ->
+                Shell.run(chunk.joinToString("; ") { "am force-stop ${it.packageName}" })
+            }
+            stopped = targets.size
+        } else {
+            for (app in apps) {
+                try {
+                    am.killBackgroundProcesses(app.packageName)
+                    if ((app.flags and ApplicationInfo.FLAG_SYSTEM) == 0) stopped++
+                } catch (_: Exception) {
+                }
             }
         }
         Runtime.getRuntime().gc()
-        delay(1500)
+        delay(1800)
         val after = ram(ctx).avail
         BoostResult((after - before).coerceAtLeast(0), stopped)
+    }
+
+    /** Launcher and keyboard must keep running or the phone becomes unusable. */
+    fun protectedPackages(ctx: Context): Set<String> {
+        val out = mutableSetOf(ctx.packageName, Shell.SHIZUKU_PKG)
+        try {
+            val home = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
+            ctx.packageManager.resolveActivity(home, PackageManager.MATCH_DEFAULT_ONLY)
+                ?.activityInfo?.packageName?.let { out += it }
+        } catch (_: Exception) {
+        }
+        Settings.Secure.getString(ctx.contentResolver, Settings.Secure.DEFAULT_INPUT_METHOD)
+            ?.substringBefore('/')?.let { out += it }
+        return out
     }
 }
 

@@ -19,9 +19,13 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -57,7 +61,12 @@ enum class Tab(@StringRes val label: Int, val icon: ImageVector) {
 fun AppRoot(vm: MainViewModel = viewModel()) {
     var tab by rememberSaveable { mutableStateOf(Tab.HOME) }
     OnResume { vm.refresh() }
+    val snackbar = remember { SnackbarHostState() }
+    LaunchedEffect(vm.message) {
+        vm.message?.let { snackbar.showSnackbar(it); vm.message = null }
+    }
     Scaffold(
+        snackbarHost = { SnackbarHost(snackbar) },
         topBar = {
             CenterAlignedTopAppBar(title = {
                 Text(stringResource(R.string.app_name), fontWeight = FontWeight.Bold)

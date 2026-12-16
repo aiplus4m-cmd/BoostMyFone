@@ -1,0 +1,60 @@
+name: Release APK
+
+# Push a tag like v1.2.0 -> builds a signed release APK and publishes a GitHub Release.
+# Required repository secrets (Settings > Secrets and variables > Actions):
+#   BMF_KEYSTORE_BASE64  base64 of release-keys/boostmyfone-release.jks
+#   BMF_STORE_PASSWORD, BMF_KEY_ALIAS, BMF_KEY_PASSWORD
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing tag to release (e.g. v1.1.0)
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ github.event.inputs.tag || github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Restore signing key
+        env:
+          KEYSTORE_B64: ${{ secrets.BMF_KEYSTORE_BASE64 }}
+        run: |
+          if [ -z "$KEYSTORE_B64" ]; then
+            echo "::error::Secret BMF_KEYSTORE_BASE64 is missing - add the signing secrets, then re-run this workflow."
+            exit 1
+          fi
+          mkdir -p release-keys
+          echo "$KEYSTORE_B64" | base64 -d > release-keys/boostmyfone-release.jks
+      - name: Build signed release APK
+        env:
+          BMF_STORE_FILE: release-keys/boostmyfone-release.jks
+          BMF_STORE_PASSWORD: ${{ secrets.BMF_STORE_PASSWORD }}
+          BMF_KEY_ALIAS: ${{ secrets.BMF_KEY_ALIAS }}
+          BMF_KEY_PASSWORD: ${{ secrets.BMF_KEY_PASSWORD }}
+        run: |
+          ./gradlew assembleRelease
+          cp app/build/outputs/apk/release/app-release.apk "BoostMyFone-${TAG}.apk"
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ env.TAG }}
+          name: BoostMyFone ${{ env.TAG }}
+          body_path: ${{ hashFiles(format('docs/release-notes/{0}.md', env.TAG)) != '' && format('docs/release-notes/{0}.md', env.TAG) || '' }}
+          generate_release_notes: true
+          files: BoostMyFone-${{ env.TAG }}.apk

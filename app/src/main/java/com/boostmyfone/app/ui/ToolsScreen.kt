@@ -36,9 +36,11 @@ fun ToolsScreen(vm: MainViewModel) {
         Modifier.verticalScroll(rememberScrollState()).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
+        ShizukuCard(vm)
+
         SectionCard {
             Text(stringResource(R.string.tool_ram_title), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-            Text(stringResource(R.string.tool_ram_desc), style = MaterialTheme.typography.bodySmall)
+            Text(stringResource(if (vm.shizukuReady) R.string.tool_ram_desc_shizuku else R.string.tool_ram_desc), style = MaterialTheme.typography.bodySmall)
             vm.boostResult?.let {
                 Text(stringResource(R.string.tool_ram_result, ctx.fmtBytes(it.freedBytes), it.stoppedApps), color = levelColor(0f))
             }

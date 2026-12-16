@@ -62,20 +62,16 @@
     <string name="no_large">Không tìm thấy file lớn.</string>
     <string name="delete_selected">Xoá %1$s</string>
 
-    <string name="confirm_title">Xoá file?</string>
     <string name="confirm_apk">Các file cài đặt APK sẽ bị xoá vĩnh viễn. Ứng dụng đã cài không bị ảnh hưởng.</string>
     <string name="confirm_large">%1$d file đã chọn sẽ bị xoá vĩnh viễn và không thể khôi phục.</string>
     <string name="delete">Xoá</string>
     <string name="cancel">Huỷ</string>
 
-    <string name="apps_hint">Gỡ những ứng dụng không còn dùng, hoặc mở Thông tin ứng dụng để xoá cache và buộc dừng.</string>
     <string name="apps_count">%1$d ứng dụng</string>
     <string name="sort_size">Dung lượng</string>
     <string name="sort_cache">Cache</string>
-    <string name="sort_unused">Ít dùng</string>
     <string name="sort_name">Tên</string>
     <string name="app_size_line">%1$s · cache %2$s</string>
-    <string name="unused_days">Không dùng %1$d ngày</string>
     <string name="unused_long">Không dùng hơn %1$d ngày</string>
     <string name="app_info">Thông tin ứng dụng</string>
     <string name="uninstall">Gỡ cài đặt</string>
@@ -108,4 +104,62 @@
         <item>Cập nhật hệ thống – các bản cập nhật thường có cải thiện hiệu năng.</item>
         <item>Chuyển ảnh và video lên đám mây hoặc máy tính, rồi xoá khỏi điện thoại.</item>
     </string-array>
+
+    <string name="confirm_title_generic">Bạn chắc chắn chứ?</string>
+    <string name="action_failed">Thất bại: %1$s</string>
+    <string name="action_done">Xong %1$d/%2$d</string>
+    <string name="optimize_desc_shizuku">Chế độ Shizuku: buộc dừng ứng dụng chạy nền (trừ launcher, bàn phím và ứng dụng gắn sao), xoá cache của tất cả ứng dụng và dọn file rác an toàn.</string>
+    <string name="all_cache_desc_shizuku">Chế độ Shizuku: xoá ngay cache của mọi ứng dụng (Chrome, Facebook, TikTok, Zalo…). Tài khoản và dữ liệu được giữ nguyên.</string>
+    <string name="tool_ram_desc_shizuku">Chế độ Shizuku: dừng mọi tiến trình nền và buộc dừng tất cả ứng dụng đã cài, trừ launcher, bàn phím và ứng dụng bạn gắn sao (các app nhắn tin được gắn sao sẵn để bạn vẫn nhận thông báo).</string>
+
+    <string name="shizuku_title">Mở khoá toàn bộ sức mạnh với Shizuku</string>
+    <string name="shizuku_ready_title">Đã kết nối Shizuku – chế độ mạnh</string>
+    <string name="shizuku_ready_desc">Đã bật: buộc dừng, vô hiệu hoá ứng dụng, xoá cache từng ứng dụng, dọn Android/data và xoá dữ liệu trình duyệt.</string>
+    <string name="shizuku_desc">Android không cho ứng dụng thường dừng, vô hiệu hoá hay xoá cache ứng dụng khác. Shizuku (miễn phí, không cần root) cấp cho BoostMyFone quyền cấp ADB để các thao tác này hoạt động thật sự.</string>
+    <string name="shizuku_steps">Cài đặt (một lần):\n1. Cài Shizuku.\n2. Cài đặt › Thông tin điện thoại › chạm “Số hiệu bản tạo” 7 lần để bật Tùy chọn nhà phát triển.\n3. Tùy chọn nhà phát triển › bật “Gỡ lỗi không dây” (Android 11+).\n4. Mở Shizuku › Khởi động qua Gỡ lỗi không dây › Ghép nối, nhập mã ghép nối hiện trong Gỡ lỗi không dây.\n5. Quay lại đây và bấm Cấp quyền.\nSau khi khởi động lại máy, mở Shizuku và bấm Khởi động lại.</string>
+    <string name="shizuku_install">Cài Shizuku</string>
+    <string name="shizuku_not_running">Đã cài Shizuku nhưng chưa chạy. Mở Shizuku và bấm Khởi động (qua Gỡ lỗi không dây).</string>
+    <string name="shizuku_open">Mở Shizuku</string>
+    <string name="shizuku_need_permission">Shizuku đang chạy. Hãy cho phép BoostMyFone sử dụng.</string>
+
+    <string name="sort_by">Sắp xếp:</string>
+    <string name="sort_last_used">Ngày dùng cuối</string>
+    <string name="sort_installed">Ngày cài</string>
+    <string name="sort_date">Ngày</string>
+    <string name="filter_user">Ứng dụng đã cài</string>
+    <string name="filter_system">Ứng dụng hệ thống</string>
+    <string name="filter_disabled">Đã vô hiệu hoá</string>
+    <string name="select_unused">Không dùng %1$d+ ngày</string>
+    <string name="select_all">Chọn tất cả</string>
+    <string name="select_none">Bỏ chọn</string>
+    <string name="select_installed">Đã cài rồi</string>
+    <string name="selected_count">Đã chọn %1$d</string>
+    <string name="no_shizuku_hint">Khi chưa có Shizuku, từng ứng dụng sẽ được mở trong màn hình hệ thống lần lượt: bấm nút ở đó, rồi quay lại để sang ứng dụng tiếp theo.</string>
+    <string name="act_enable">Bật lại</string>
+    <string name="act_disable">Vô hiệu hoá</string>
+    <string name="act_force_stop">Buộc dừng</string>
+    <string name="act_clear_cache">Xoá cache</string>
+    <string name="confirm_uninstall">Gỡ cài đặt %1$d ứng dụng? Dữ liệu của chúng sẽ bị xoá.</string>
+    <string name="confirm_disable">Vô hiệu hoá %1$d ứng dụng? Chúng sẽ biến mất khỏi màn hình chính và không chạy được cho tới khi bạn bật lại (tab Đã vô hiệu hoá).</string>
+    <string name="confirm_disable_system">Vô hiệu hoá %1$d ứng dụng hệ thống? Chỉ tắt những ứng dụng bạn biết rõ. Tắt thành phần hệ thống quan trọng có thể làm hỏng tính năng. Có thể bật lại ở tab Đã vô hiệu hoá.</string>
+    <string name="last_used_unknown">Dùng lần cuối: cấp quyền dữ liệu sử dụng để xem</string>
+    <string name="last_used_today">Đã dùng hôm nay</string>
+    <string name="last_used_on">Dùng lần cuối %1$s (%2$d ngày trước)</string>
+    <string name="keep_running">Giữ chạy</string>
+    <string name="keep_running_badge">★ Không bị dừng khi tăng tốc RAM</string>
+
+    <string name="inst_title">File cài đặt (APK)</string>
+    <string name="inst_desc">Các file APK / XAPK / APKS do Chrome, Zalo, Telegram… tải về trong bộ nhớ. File của ứng dụng đã cài rồi có thể xoá an toàn.</string>
+    <string name="inst_desc_shizuku">Các file APK / XAPK / APKS trong bộ nhớ và trong thư mục riêng của ứng dụng (Android/data: Zalo, Telegram, trình tự cập nhật…). File của ứng dụng đã cài rồi có thể xoá an toàn.</string>
+    <string name="inst_none">Không tìm thấy file cài đặt.</string>
+    <string name="inst_installed">Đã cài: %1$s</string>
+
+    <string name="browser_title">Trình duyệt</string>
+    <string name="browser_desc">Xoá cache, lịch sử duyệt web hoặc toàn bộ dữ liệu của trình duyệt.</string>
+    <string name="browser_history">Lịch sử duyệt web</string>
+    <string name="browser_history_steps">Không ứng dụng nào khác đọc hay sửa được lịch sử của %1$s – Android niêm phong dữ liệu riêng của từng ứng dụng, kể cả với Shizuku (chỉ máy đã root mới làm được). Cách xoá trong %1$s:\n\n1. Menu ⋮ › Lịch sử › Xoá dữ liệu duyệt web.\n2. Phạm vi thời gian: 24 giờ qua, 7 ngày qua, 4 tuần qua hoặc Từ trước đến nay.\n3. Tích Lịch sử duyệt web, Cookie và Hình ảnh, tệp lưu trong bộ nhớ đệm › Xoá dữ liệu.\n\nLưu ý: Chrome chỉ xoá theo khoảng thời gian gần đây, không có tuỳ chọn “cũ hơn 30/60 ngày”. Chrome tự động xoá lịch sử cũ hơn 90 ngày.\n\nĐể xoá sạch mọi thứ một lần, dùng “Xoá toàn bộ dữ liệu”.</string>
+    <string name="browser_open">Mở %1$s</string>
+    <string name="browser_clear_all">Xoá toàn bộ dữ liệu</string>
+    <string name="browser_clear_all_confirm">Xoá TOÀN BỘ dữ liệu của %1$s: lịch sử, cache, cookie, đăng nhập lưu trên máy, tab đang mở và cài đặt. Dấu trang/mật khẩu đã đồng bộ với tài khoản Google sẽ trở lại sau khi bạn đăng nhập lại. Tiếp tục?</string>
+    <string name="browser_clear_all_manual">Trang Thông tin ứng dụng của %1$s sẽ mở. Bấm Bộ nhớ › Xoá bộ nhớ (hoặc Quản lý dung lượng) để xoá mọi dữ liệu: lịch sử, cache, cookie và tab đang mở.</string>
 </resources>

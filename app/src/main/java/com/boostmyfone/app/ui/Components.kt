@@ -1,5 +1,7 @@
 package com.boostmyfone.app.ui
 
+import android.content.Intent
+import android.net.Uri
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -19,12 +21,14 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Warning
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
@@ -48,6 +52,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.boostmyfone.app.MainViewModel
 import com.boostmyfone.app.R
 import com.boostmyfone.app.core.Perms
+import com.boostmyfone.app.core.Shell
 import com.boostmyfone.app.core.safeStart
 import kotlin.math.roundToInt
 
@@ -157,4 +162,66 @@ fun StatLine(label: String, value: String) {
         Text(label, style = MaterialTheme.typography.bodyMedium)
         Text(value, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
     }
+}
+
+@Composable
+fun ShizukuCard(vm: MainViewModel, compact: Boolean = false) {
+    val ctx = LocalContext.current
+    Card(
+        Modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(
+            containerColor = if (vm.shizukuReady) MaterialTheme.colorScheme.primaryContainer
+            else MaterialTheme.colorScheme.secondaryContainer
+        ),
+    ) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(
+                stringResource(if (vm.shizukuReady) R.string.shizuku_ready_title else R.string.shizuku_title),
+                fontWeight = FontWeight.Bold,
+            )
+            when {
+                vm.shizukuReady -> Text(stringResource(R.string.shizuku_ready_desc), style = MaterialTheme.typography.bodySmall)
+                !vm.shizukuInstalled -> {
+                    Text(stringResource(R.string.shizuku_desc), style = MaterialTheme.typography.bodySmall)
+                    if (!compact) Text(stringResource(R.string.shizuku_steps), style = MaterialTheme.typography.bodySmall)
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Button(onClick = {
+                            ctx.safeStart(
+                                Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=${Shell.SHIZUKU_PKG}")),
+                                Intent(Intent.ACTION_VIEW, Uri.parse("https://shizuku.rikka.app/download/")),
+                            )
+                        }) { Text(stringResource(R.string.shizuku_install)) }
+                    }
+                }
+                !vm.shizukuRunning -> {
+                    Text(stringResource(R.string.shizuku_not_running), style = MaterialTheme.typography.bodySmall)
+                    if (!compact) Text(stringResource(R.string.shizuku_steps), style = MaterialTheme.typography.bodySmall)
+                    Button(onClick = {
+                        ctx.packageManager.getLaunchIntentForPackage(Shell.SHIZUKU_PKG)?.let { ctx.safeStart(it) }
+                    }) { Text(stringResource(R.string.shizuku_open)) }
+                }
+                else -> {
+                    Text(stringResource(R.string.shizuku_need_permission), style = MaterialTheme.typography.bodySmall)
+                    Button(onClick = vm::requestShizuku) { Text(stringResource(R.string.grant)) }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun ConfirmDialog(
+    text: String,
+    onConfirm: () -> Unit,
+    onDismiss: () -> Unit,
+    confirmLabel: String = stringResource(R.string.delete),
+    title: String = stringResource(R.string.confirm_title_generic),
+) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(title) },
+        text = { Text(text) },
+        confirmButton = { TextButton(onClick = onConfirm) { Text(confirmLabel) } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
+    )
 }

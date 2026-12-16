@@ -63,20 +63,16 @@
     <string name="no_large">No large files found.</string>
     <string name="delete_selected">Delete %1$s</string>
 
-    <string name="confirm_title">Delete files?</string>
     <string name="confirm_apk">APK installer files will be deleted permanently. Installed apps are not affected.</string>
     <string name="confirm_large">%1$d selected files will be deleted permanently. This cannot be undone.</string>
     <string name="delete">Delete</string>
     <string name="cancel">Cancel</string>
 
-    <string name="apps_hint">Uninstall apps you no longer use, or open App info to clear cache and force stop.</string>
     <string name="apps_count">%1$d apps</string>
     <string name="sort_size">Size</string>
     <string name="sort_cache">Cache</string>
-    <string name="sort_unused">Unused</string>
     <string name="sort_name">Name</string>
     <string name="app_size_line">%1$s · cache %2$s</string>
-    <string name="unused_days">Not used for %1$d days</string>
     <string name="unused_long">Not used for %1$d+ days</string>
     <string name="app_info">App info</string>
     <string name="uninstall">Uninstall</string>
@@ -109,4 +105,62 @@
         <item>Install system updates – they often contain performance fixes.</item>
         <item>Move photos and videos to the cloud or a computer, then delete them from the phone.</item>
     </string-array>
+
+    <string name="confirm_title_generic">Are you sure?</string>
+    <string name="action_failed">Failed: %1$s</string>
+    <string name="action_done">Done %1$d/%2$d</string>
+    <string name="optimize_desc_shizuku">Shizuku mode: force-stops background apps (except launcher, keyboard and starred apps), clears the cache of all apps and removes safe junk.</string>
+    <string name="all_cache_desc_shizuku">Shizuku mode: clears the cache of every app instantly (Chrome, Facebook, TikTok, Zalo…). Logins and data are kept.</string>
+    <string name="tool_ram_desc_shizuku">Shizuku mode: kills all background processes and force-stops every user app, except the launcher, keyboard and apps you starred (messengers are starred by default so you keep getting notifications).</string>
+
+    <string name="shizuku_title">Unlock full power with Shizuku</string>
+    <string name="shizuku_ready_title">Shizuku connected – full power mode</string>
+    <string name="shizuku_ready_desc">Force stop, disable apps, per-app cache cleaning, Android/data cleaning and browser data wiping are enabled.</string>
+    <string name="shizuku_desc">Android does not let normal apps stop other apps, disable apps or clean their cache. Shizuku (free, no root) gives BoostMyFone ADB-level access so these actions really work.</string>
+    <string name="shizuku_steps">Setup (once):\n1. Install Shizuku.\n2. Settings › About phone › tap “Build number” 7 times to enable Developer options.\n3. Developer options › turn on “Wireless debugging” (Android 11+).\n4. Open Shizuku › Start via Wireless debugging › Pair, enter the pairing code from Wireless debugging.\n5. Come back here and tap Grant.\nAfter a reboot, open Shizuku and tap Start again.</string>
+    <string name="shizuku_install">Install Shizuku</string>
+    <string name="shizuku_not_running">Shizuku is installed but not running. Open it and tap Start (via Wireless debugging).</string>
+    <string name="shizuku_open">Open Shizuku</string>
+    <string name="shizuku_need_permission">Shizuku is running. Allow BoostMyFone to use it.</string>
+
+    <string name="sort_by">Sort:</string>
+    <string name="sort_last_used">Last used</string>
+    <string name="sort_installed">Install date</string>
+    <string name="sort_date">Date</string>
+    <string name="filter_user">Installed apps</string>
+    <string name="filter_system">System apps</string>
+    <string name="filter_disabled">Disabled</string>
+    <string name="select_unused">Unused %1$d+ days</string>
+    <string name="select_all">Select all</string>
+    <string name="select_none">Clear selection</string>
+    <string name="select_installed">Already installed</string>
+    <string name="selected_count">%1$d selected</string>
+    <string name="no_shizuku_hint">Without Shizuku each app opens in the system screen one by one: tap the button there, then go back for the next app.</string>
+    <string name="act_enable">Enable</string>
+    <string name="act_disable">Disable</string>
+    <string name="act_force_stop">Force stop</string>
+    <string name="act_clear_cache">Clear cache</string>
+    <string name="confirm_uninstall">Uninstall %1$d apps? Their data will be deleted.</string>
+    <string name="confirm_disable">Disable %1$d apps? They disappear from the home screen and cannot run until you enable them again (Disabled tab).</string>
+    <string name="confirm_disable_system">Disable %1$d system apps? Only disable apps you know. Disabling important system components can break features. You can re-enable them in the Disabled tab.</string>
+    <string name="last_used_unknown">Last used: grant Usage access to see</string>
+    <string name="last_used_today">Used today</string>
+    <string name="last_used_on">Last used %1$s (%2$d days ago)</string>
+    <string name="keep_running">Keep running</string>
+    <string name="keep_running_badge">★ Never stopped by RAM boost</string>
+
+    <string name="inst_title">Installer files (APK)</string>
+    <string name="inst_desc">APK / XAPK / APKS files downloaded by Chrome, Zalo, Telegram… in your storage. Files for apps you already installed are safe to delete.</string>
+    <string name="inst_desc_shizuku">APK / XAPK / APKS files in your storage and inside apps’ own folders (Android/data: Zalo, Telegram, app updaters…). Files for apps you already installed are safe to delete.</string>
+    <string name="inst_none">No installer files found.</string>
+    <string name="inst_installed">Installed: %1$s</string>
+
+    <string name="browser_title">Browsers</string>
+    <string name="browser_desc">Clear the cache, browsing history or all data of your browsers.</string>
+    <string name="browser_history">Browsing history</string>
+    <string name="browser_history_steps">No other app can read or edit %1$s’s history – Android keeps each app’s private data sealed, even from Shizuku (only rooted phones can). To delete it in %1$s:\n\n1. Menu ⋮ › History › Delete browsing data.\n2. Time range: Last 24 hours, Last 7 days, Last 4 weeks or All time.\n3. Tick Browsing history, Cookies and Cached images and files › Delete data.\n\nNote: Chrome only deletes recent ranges; there is no “older than 30/60 days” option. Chrome deletes history older than 90 days automatically.\n\nTo wipe everything at once use “Clear all data”.</string>
+    <string name="browser_open">Open %1$s</string>
+    <string name="browser_clear_all">Clear all data</string>
+    <string name="browser_clear_all_confirm">Delete ALL data of %1$s: history, cache, cookies, saved logins on this phone, open tabs and settings. Bookmarks/passwords synced with your Google account come back after you sign in again. Continue?</string>
+    <string name="browser_clear_all_manual">App info of %1$s will open. Tap Storage › Clear storage (or Manage space) to delete all its data: history, cache, cookies and open tabs.</string>
 </resources>

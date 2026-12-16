@@ -75,7 +75,7 @@ fun HomeScreen(vm: MainViewModel) {
             }
         }
         Text(
-            stringResource(R.string.optimize_desc),
+            stringResource(if (vm.shizukuReady) R.string.optimize_desc_shizuku else R.string.optimize_desc),
             style = MaterialTheme.typography.bodySmall,
             textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth(),
@@ -95,6 +95,7 @@ fun HomeScreen(vm: MainViewModel) {
         }
 
         if (!vm.hasAllFiles) FilesPermissionCard(vm)
+        if (!vm.shizukuReady) ShizukuCard(vm, compact = true)
 
         SectionCard {
             Text(stringResource(R.string.device_info), fontWeight = FontWeight.Bold)
