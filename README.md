@@ -91,6 +91,7 @@ Workflow `.github/workflows/release.yml` tự build APK đã ký và tạo GitHu
 
 ```bash
 git tag v1.2.0 && git push origin v1.2.0
+# hoặc / or: GitHub › Actions › Release APK › Run workflow › tag = v1.2.0
 ```
 
 ---
@@ -177,6 +178,7 @@ Without it, the release build is signed with the debug key.
 
 ```bash
 git tag v1.2.0 && git push origin v1.2.0
+# hoặc / or: GitHub › Actions › Release APK › Run workflow › tag = v1.2.0
 ```
 
 ### Tech stack

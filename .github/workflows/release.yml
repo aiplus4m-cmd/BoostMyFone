@@ -1,6 +1,8 @@
 name: Release APK
 
-# Push a tag like v1.2.0 -> builds a signed release APK and publishes a GitHub Release.
+# Either push a tag like v1.2.0, or open Actions > Release APK > Run workflow and type the
+# version (e.g. v1.1.0): the tag is created on the selected branch, the signed APK is built
+# and a GitHub Release is published.
 # Required repository secrets (Settings > Secrets and variables > Actions):
 #   BMF_KEYSTORE_BASE64  base64 of release-keys/boostmyfone-release.jks
 #   BMF_STORE_PASSWORD, BMF_KEY_ALIAS, BMF_KEY_PASSWORD
@@ -11,7 +13,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: Existing tag to release (e.g. v1.1.0)
+        description: Version tag to create and release (e.g. v1.1.0)
         required: true
 
 permissions:
@@ -24,8 +26,6 @@ jobs:
       TAG: ${{ github.event.inputs.tag || github.ref_name }}
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: ${{ env.TAG }}
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -54,6 +54,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ env.TAG }}
+          target_commitish: ${{ github.sha }}
           name: BoostMyFone ${{ env.TAG }}
           body_path: ${{ hashFiles(format('docs/release-notes/{0}.md', env.TAG)) != '' && format('docs/release-notes/{0}.md', env.TAG) || '' }}
           generate_release_notes: true
