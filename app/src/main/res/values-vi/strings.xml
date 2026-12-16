@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_home">Trang chủ</string>
+    <string name="tab_clean">Dọn dẹp</string>
+    <string name="tab_apps">Ứng dụng</string>
+    <string name="tab_tools">Công cụ</string>
+
+    <string name="ram">RAM</string>
+    <string name="storage">Bộ nhớ</string>
+    <string name="used_of">%1$s / %2$s</string>
+    <string name="optimize_now">Tối ưu ngay</string>
+    <string name="optimizing">Đang tối ưu…</string>
+    <string name="optimize_desc">Một chạm: đóng ứng dụng chạy nền để giải phóng RAM và xoá file rác an toàn (cache, file tạm, log, ảnh thu nhỏ, thư mục trống).</string>
+    <string name="result_title">Đã tối ưu xong</string>
+    <string name="ram_freed">RAM được giải phóng</string>
+    <string name="apps_stopped">Ứng dụng nền đã đóng</string>
+    <string name="junk_removed">File rác đã xoá</string>
+    <string name="device_info">Thiết bị</string>
+    <string name="device_model">Dòng máy</string>
+    <string name="android_version">Android</string>
+    <string name="ram_available">RAM trống</string>
+    <string name="storage_free">Bộ nhớ trống</string>
+    <string name="memory_state">Trạng thái bộ nhớ</string>
+    <string name="memory_low">Thấp – nên tối ưu</string>
+    <string name="memory_ok">Bình thường</string>
+
+    <string name="grant">Cấp quyền</string>
+    <string name="perm_files_title">Cần quyền truy cập tệp</string>
+    <string name="perm_files_desc">Hãy bật “Quyền truy cập mọi tệp” để BoostMyFone tìm và xoá file rác, file APK thừa và file dung lượng lớn.</string>
+    <string name="perm_usage_title">Cần quyền truy cập dữ liệu sử dụng</string>
+    <string name="perm_usage_desc">Hãy bật “Quyền truy cập dữ liệu sử dụng” để xem dung lượng, cache của từng ứng dụng và lần cuối bạn dùng nó.</string>
+
+    <string name="junk_title">File rác</string>
+    <string name="scan_hint">Quét bộ nhớ để tìm cache, file tạm, log, ảnh thu nhỏ, file APK thừa và thư mục trống.</string>
+    <string name="scan">Quét</string>
+    <string name="rescan">Quét lại</string>
+    <string name="scanning">Đang quét…</string>
+    <string name="found_total">Tìm thấy %1$s</string>
+    <string name="no_junk">Điện thoại đã sạch. Không có file rác.</string>
+    <string name="clean_selected">Dọn %1$s</string>
+    <string name="cleaned_msg">Đã giải phóng %1$s</string>
+    <string name="items_count">%1$d mục</string>
+    <string name="junk_cache">Cache ứng dụng</string>
+    <string name="junk_cache_desc">Sẽ được tạo lại tự động</string>
+    <string name="junk_temp">File tạm</string>
+    <string name="junk_temp_desc">.tmp, .bak, tải xuống dở dang</string>
+    <string name="junk_log">File log</string>
+    <string name="junk_log_desc">.log và báo cáo lỗi</string>
+    <string name="junk_thumb">Cache ảnh thu nhỏ</string>
+    <string name="junk_thumb_desc">Ảnh xem trước, tạo lại khi cần</string>
+    <string name="junk_apk">File cài đặt (APK)</string>
+    <string name="junk_apk_desc">File cài đặt bạn đã cài xong</string>
+    <string name="junk_empty">Thư mục trống</string>
+    <string name="junk_empty_desc">Thư mục không chứa gì</string>
+
+    <string name="all_cache_title">Xoá cache của tất cả ứng dụng</string>
+    <string name="all_cache_desc">Dùng hộp thoại hệ thống Android để xoá cache của mọi ứng dụng cùng lúc. Dữ liệu và tài khoản đăng nhập được giữ nguyên.</string>
+    <string name="all_cache_button">Xoá toàn bộ cache</string>
+
+    <string name="large_title">File dung lượng lớn</string>
+    <string name="large_desc">Các file lớn hơn 50 MB (video, file nén, tải xuống). Hãy kiểm tra kỹ trước khi xoá.</string>
+    <string name="no_large">Không tìm thấy file lớn.</string>
+    <string name="delete_selected">Xoá %1$s</string>
+
+    <string name="confirm_title">Xoá file?</string>
+    <string name="confirm_apk">Các file cài đặt APK sẽ bị xoá vĩnh viễn. Ứng dụng đã cài không bị ảnh hưởng.</string>
+    <string name="confirm_large">%1$d file đã chọn sẽ bị xoá vĩnh viễn và không thể khôi phục.</string>
+    <string name="delete">Xoá</string>
+    <string name="cancel">Huỷ</string>
+
+    <string name="apps_hint">Gỡ những ứng dụng không còn dùng, hoặc mở Thông tin ứng dụng để xoá cache và buộc dừng.</string>
+    <string name="apps_count">%1$d ứng dụng</string>
+    <string name="sort_size">Dung lượng</string>
+    <string name="sort_cache">Cache</string>
+    <string name="sort_unused">Ít dùng</string>
+    <string name="sort_name">Tên</string>
+    <string name="app_size_line">%1$s · cache %2$s</string>
+    <string name="unused_days">Không dùng %1$d ngày</string>
+    <string name="unused_long">Không dùng hơn %1$d ngày</string>
+    <string name="app_info">Thông tin ứng dụng</string>
+    <string name="uninstall">Gỡ cài đặt</string>
+
+    <string name="open">Mở</string>
+    <string name="tool_ram_title">Tăng tốc RAM</string>
+    <string name="tool_ram_desc">Đóng các tiến trình nền đang được lưu đệm của mọi ứng dụng để giải phóng bộ nhớ ngay lập tức.</string>
+    <string name="tool_ram_button">Giải phóng RAM</string>
+    <string name="tool_ram_result">Đã giải phóng %1$s · đóng %2$d ứng dụng</string>
+    <string name="tool_anim_title">Tăng tốc hiệu ứng</string>
+    <string name="tool_anim_desc">Trong Tùy chọn nhà phát triển, đặt “Tỷ lệ hình động của cửa sổ”, “Tỷ lệ hình động chuyển tiếp” và “Tỷ lệ thời lượng trình tạo hình động” về 0.5x. Cách bật Tùy chọn nhà phát triển: Cài đặt › Thông tin điện thoại › chạm “Số hiệu bản tạo” 7 lần.</string>
+    <string name="tool_battery_title">Tối ưu hoá pin</string>
+    <string name="tool_battery_desc">Đảm bảo các ứng dụng ít dùng được tối ưu để chúng không chạy ngầm liên tục.</string>
+    <string name="tool_apps_title">Quản lý ứng dụng</string>
+    <string name="tool_apps_desc">Tắt các ứng dụng cài sẵn không dùng tới và buộc dừng ứng dụng nặng.</string>
+    <string name="tool_storage_title">Cài đặt bộ nhớ</string>
+    <string name="tool_storage_desc">Mở trình quản lý bộ nhớ của hệ thống để xem thứ gì đang chiếm dung lượng.</string>
+    <string name="tool_files_title">Quyền truy cập mọi tệp</string>
+    <string name="tool_files_desc">Cần để quét và dọn file rác.</string>
+    <string name="tool_usage_title">Quyền truy cập dữ liệu sử dụng</string>
+    <string name="tool_usage_desc">Cần để hiển thị dung lượng ứng dụng và tìm ứng dụng không dùng.</string>
+
+    <string name="tips_title">Mẹo giúp điện thoại chạy nhanh hơn</string>
+    <string-array name="tips">
+        <item>Luôn để trống ít nhất 15–20% bộ nhớ. Bộ nhớ đầy làm cả hệ thống chậm đi.</item>
+        <item>Khởi động lại điện thoại ít nhất mỗi tuần một lần.</item>
+        <item>Gỡ ứng dụng không dùng trong một tháng, hoặc dùng bản “Lite” của chúng.</item>
+        <item>Bỏ các widget và hình nền động không cần thiết.</item>
+        <item>Tắt tự động đồng bộ và dữ liệu nền cho ứng dụng không cần.</item>
+        <item>Cập nhật hệ thống – các bản cập nhật thường có cải thiện hiệu năng.</item>
+        <item>Chuyển ảnh và video lên đám mây hoặc máy tính, rồi xoá khỏi điện thoại.</item>
+    </string-array>
+</resources>
